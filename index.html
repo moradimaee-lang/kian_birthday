@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIAN | The Upside Down</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#080609;
+ color:#f5eeee;
+ font-family:'Vazirmatn',sans-serif;
+ overflow-x:hidden;
+}
+
+body:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ background:
+ radial-gradient(ellipse at 50% 40%,#48101655,transparent 55%),
+ linear-gradient(#080609dd,#080609f5),
+ repeating-linear-gradient(90deg,transparent 0 70px,#ffffff05 71px 72px);
+ z-index:-1;
+}
+
+.lights{
+ display:flex;
+ justify-content:center;
+ gap:18px;
+ padding:25px 8px;
+ flex-wrap:wrap;
+}
+
+.bulb{
+ width:12px;height:17px;
+ border-radius:50%;
+ background:#ff334d;
+ box-shadow:0 0 15px currentColor;
+ animation:blink 1.5s infinite alternate;
+}
+.bulb:nth-child(3n){background:#f4d35e;animation-delay:.4s}
+.bulb:nth-child(3n+1){background:#55c9ff;animation-delay:.8s}
+.bulb:nth-child(3n+2){background:#b76cff;animation-delay:1s}
+
+@keyframes blink{
+ from{opacity:.35;filter:brightness(.7)}
+ to{opacity:1;filter:brightness(1.7)}
+}
+
+header{
+ text-align:center;
+ padding:40px 18px 20px;
+}
+
+.eyebrow{
+ color:#d64a55;
+ letter-spacing:5px;
+ font-size:12px;
+}
+
+h1{
+ font-family:Georgia,serif;
+ color:#e53b4c;
+ font-size:clamp(55px,13vw,110px);
+ margin:12px 0;
+ text-shadow:0 0 12px #a20e25,0 0 45px #a20e25;
+ letter-spacing:8px;
+}
+
+.subtitle{color:#c6a9a9;font-size:14px}
+
+.countdown{
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin:35px auto;
+}
+
+.time{
+ background:#170d12;
+ border:1px solid #77232e;
+ padding:15px;
+ min-width:75px;
+ border-radius:10px;
+ box-shadow:0 0 20px #5c101b33;
+}
+
+.time strong{
+ display:block;
+ color:#ed5262;
+ font-size:25px;
+}
+
+.time span{font-size:11px;color:#b9a2a2}
+
+.section{
+ width:min(720px,92%);
+ margin:35px auto;
+ padding:25px;
+ background:#100b10e8;
+ border:1px solid #54202a;
+ border-radius:14px;
+ box-shadow:0 10px 40px #0008;
+}
+
+.section h2{
+ color:#ed5968;
+ text-align:center;
+ font-size:23px;
+}
+
+.description{
+ text-align:center;
+ color:#bdaeb0;
+ font-size:13px;
+ line-height:2;
+}
+
+input,textarea{
+ display:block;
+ width:100%;
+ background:#09070a;
+ border:1px solid #54232c;
+ border-radius:8px;
+ padding:13px;
+ margin:12px 0;
+ color:white;
+ font-family:inherit;
+ font-size:14px;
+ outline:none;
+}
+
+input:focus,textarea:focus{border-color:#e34b5b}
+textarea{min-height:130px;resize:vertical}
+
+button{
+ border:0;
+ border-radius:8px;
+ padding:13px 22px;
+ background:linear-gradient(120deg,#8e1728,#d43d50);
+ color:white;
+ font-family:inherit;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+button:hover{filter:brightness(1.2)}
+
+.submit{width:100%;margin-top:8px}
+
+.letters{
+ display:grid;
+ gap:15px;
+ margin-top:20px;
+}
+
+.letter{
+ background:linear-gradient(135deg,#211118,#120b10);
+ border:1px solid #57242f;
+ padding:18px;
+ border-radius:10px;
+ animation:appear .5s ease;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.letter h3{color:#f06a77;margin:0 0 10px}
+.letter p{line-height:2;white-space:pre-wrap;color:#e5d7d9}
+.letter small{color:#9e8589}
+
+.empty{text-align:center;color:#8f7d81;padding:20px}
+
+.final{
+ text-align:center;
+ padding:70px 15px 90px;
+}
+
+.final h2{
+ font-family:Georgia,serif;
+ color:#e74457;
+ font-size:clamp(40px,10vw,75px);
+ letter-spacing:5px;
+ text-shadow:0 0 30px #a20e25;
+}
+
+.final p{line-height:2.5;color:#cbb9bb}
+
+footer{
+ text-align:center;
+ color:#78666b;
+ font-size:11px;
+ padding:20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="lights" id="lights"></div>
+
+<header>
+ <div class="eyebrow">A STRANGER THINGS BIRTHDAY PROJECT</div>
+ <h1>KIAN</h1>
+ <div class="subtitle">Somewhere between this world and the Upside Down...</div>
+</header>
+
+<div class="countdown" id="countdown">
+ <div class="time"><strong id="days">--</strong><span>روز</span></div>
+ <div class="time"><strong id="hours">--</strong><span>ساعت</span></div>
+ <div class="time"><strong id="minutes">--</strong><span>دقیقه</span></div>
+ <div class="time"><strong id="seconds">--</strong><span>ثانیه</span></div>
+</div>
+
+<section class="section">
+ <h2>📼 The Secret Letters</h2>
+ <p class="description">
+ اینجا جاییه برای حرف‌هایی که شاید هیچ‌وقت فرصت گفتنشون پیش نیومده...
+ برای کیان نامه بنویس و بذار یادگاری بمونه.
+ </p>
+
+ <form id="letterForm">
+  <input id="sender" maxlength="45" placeholder="اسمت رو بنویس..." required>
+  <input id="relation" maxlength="45" placeholder="نسبتت با کیان (اختیاری)">
+  <textarea id="message" maxlength="700" placeholder="نامه‌ات برای کیان..." required></textarea>
+  <textarea id="wish" maxlength="400" placeholder="یک آرزو برای سال جدید زندگیش..."></textarea>
+  <button class="submit" type="submit">ارسال نامه ✉️</button>
+ </form>
+</section>
+
+<section class="section">
+ <h2>📻 Messages from the Other Side</h2>
+ <p class="description">نامه‌هایی که برای کیان نوشته شده‌اند</p>
+ <div class="letters" id="letters">
+  <div class="empty">هنوز نامه‌ای ثبت نشده...</div>
+ </div>
+</section>
+
+<section class="final">
+ <div class="eyebrow">THE WORLD IS STRANGE, BUT YOU ARE SPECIAL</div>
+ <h2>HAPPY BIRTHDAY</h2>
+ <h2>KIAN</h2>
+ <p>
+ بعضی آدم‌ها فقط یک عضو از خانواده نیستند؛<br>
+ بخشی از خاطره‌ها و قشنگ‌ترین لحظه‌های زندگی‌اند.<br>
+ امیدوارم سال جدید زندگیت پر از اتفاق‌های خوب باشه.<br>
+ از طرف خواهرت، با کلی عشق ❤️
+ </p>
+ <div class="eyebrow">FRIENDS DON'T LIE.</div>
+</section>
+
+<footer>
+ MADE WITH LOVE | KIAN'S BIRTHDAY
+</footer>
+
+<script>
+const birthday = new Date("2027-01-28T20:30:00Z");
+
+function updateCountdown(){
+ const now = new Date();
+ let diff = birthday - now;
+
+ if(diff <= 0){
+  document.getElementById("countdown").innerHTML =
+  "<h2 style='color:#ed5968'>THE DAY HAS COME ❤️</h2>";
+  return;
+ }
+
+ document.getElementById("days").textContent =
+ Math.floor(diff / 86400000);
+
+ document.getElementById("hours").textContent =
+ Math.floor(diff / 3600000) % 24;
+
+ document.getElementById("minutes").textContent =
+ Math.floor(diff / 60000) % 60;
+
+ document.getElementById("seconds").textContent =
+ Math.floor(diff / 1000) % 60;
+}
+
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+const lights = document.getElementById("lights");
+
+for(let i=0;i<24;i++){
+ const bulb=document.createElement("div");
+ bulb.className="bulb";
+ lights.appendChild(bulb);
+}
+
+const form=document.getElementById("letterForm");
+const letters=document.getElementById("letters");
+
+let savedLetters=[];
+
+try{
+ savedLetters=JSON.parse(localStorage.getItem("kianLetters"))||[];
+}catch(e){
+ savedLetters=[];
+}
+
+function renderLetters(){
+ letters.innerHTML="";
+
+ if(savedLetters.length===0){
+  letters.innerHTML='<div class="empty">هنوز نامه‌ای ثبت نشده...</div>';
+  return;
+ }
+
+ [...savedLetters].reverse().forEach(letter=>{
+  const card=document.createElement("article");
+  card.className="letter";
+
+  const name=document.createElement("h3");
+  name.textContent="✉️ "+letter.sender;
+
+  const relation=document.createElement("small");
+  relation.textContent=letter.relation ? letter.relation+" | " : "";
+
+  const message=document.createElement("p");
+  message.textContent=letter.message;
+
+  card.append(name,relation,message);
+
+  if(letter.wish){
+   const wish=document.createElement("p");
+   wish.textContent="✨ آرزو: "+letter.wish;
+   card.appendChild(wish);
+  }
+
+  letters.appendChild(card);
+ });
+}
+
+form.addEventListener("submit",function(event){
+ event.preventDefault();
+
+ const letter={
+  sender:document.getElementById("sender").value.trim(),
+  relation:document.getElementById("relation").value.trim(),
+  message:document.getElementById("message").value.trim(),
+  wish:document.getElementById("wish").value.trim(),
+  date:new Date().toISOString()
+ };
+
+ if(!letter.sender || !letter.message){
+  alert("لطفاً اسم و متن نامه رو وارد کن.");
+  return;
+ }
+
+ savedLetters.push(letter);
+
+ try{
+  localStorage.setItem("kianLetters",JSON.stringify(savedLetters));
+ }catch(e){
+  alert("ذخیره‌سازی انجام نشد. فضای مرورگر ممکن است پر باشد.");
+  savedLetters.pop();
+  return;
+ }
+
+ form.reset();
+ renderLetters();
+ alert("نامه‌ات ثبت شد ❤️");
+});
+
+renderLetters();
+</script>
+
+</body>
+</html>
